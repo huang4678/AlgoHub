@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ACM 集训队算法训练平台" />
+    <title>AlgoHub</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <script>
+      // 在加载样式前决定主题，Pinia 挂载时沿用这个结果。
+      try {
+        const mode = localStorage.getItem('arena-theme')
+        if (
+          mode === 'light' ||
+          (mode === 'system' && matchMedia('(prefers-color-scheme: light)').matches)
+        ) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {
+        /* 无法访问存储时沿用暗色 */
+      }
+    </script>
+    <style>
+      html {
+        background: #0b101b;
+        color-scheme: dark;
+      }
+      html[data-theme='light'] {
+        background: #f5f7fb;
+        color-scheme: light;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
